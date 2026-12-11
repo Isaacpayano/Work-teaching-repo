@@ -1,0 +1,18 @@
+public class GameLauncher {
+    public static void main(String[] args) {
+
+        Weapon flameSword = new Weapon("Flame Sword", 35, "Fire");
+        Weapon woodenBow = new Weapon("Wooden Bow", 12);
+
+        Hero hero1 = new Hero("Aria", 88, 321,
+                              "Mage", 777, flameSword);
+
+        Hero hero2 = new Hero("Liam", "Warrior");
+
+        Hero hero3 = new Hero(hero1);
+
+        hero1.printCharacterSheet();
+        hero2.printCharacterSheet();
+        hero3.printCharacterSheet();
+    }
+}
