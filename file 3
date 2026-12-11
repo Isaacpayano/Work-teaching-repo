@@ -1,0 +1,37 @@
+public class Hero extends Character {
+    String heroClass;
+    int gold;
+    Weapon equippedWeapon;
+
+    public Hero(String name, int level, int maxHealth,
+                String heroClass, int gold, Weapon equippedweapon) {
+
+        super(name, level, maxHealth);
+
+        this.heroClass = heroClass;
+        this.gold = gold;
+        this.equippedWeapon = equippedweapon;
+    }
+
+    public Hero(String name, String heroClass) {
+        this(name, 1, 100, heroClass, 50, new Weapon());
+    }
+
+    public Hero(Hero other) {
+        this(other.name, other.level, other.maxHealth,
+             other.heroClass, other.gold,
+             new Weapon(other.equippedWeapon.name,
+                       other.equippedWeapon.damage,
+                       other.equippedWeapon.element));
+    }
+
+    public void printCharacterSheet() {
+        System.out.println("Name: " + name);
+        System.out.println("Level: " + level);
+        System.out.println("Health: " + maxHealth);
+        System.out.println("Class: " + heroClass);
+        System.out.println("Gold: " + gold);
+        System.out.println("Weapon: " + equippedWeapon.getInfo());
+        System.out.println();
+    }
+}
